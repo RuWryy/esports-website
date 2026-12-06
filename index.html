@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The World of Esports</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <a href="#home" class="logo">World of <span>Esports</span></a>
+  <nav>
+    <a href="#intro">About</a>
+    <a href="#games">Games</a>
+    <a href="#videos">Videos</a>
+    <a href="#teams">Teams</a>
+    <a href="#tournaments">Tournaments</a>
+    <a href="#quiz">Quiz</a>
+    <a href="#agent">AI Agent</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<!-- HOME: background video -->
+<div class="hero" id="home">
+  <div id="ytBg"></div>
+  <div class="overlay"></div>
+
+  <div class="hero-text">
+    <span class="label">Professional gaming</span>
+    <h1>The World of Esports</h1>
+    <p>Every match is pressure, teamwork and emotions. Learn about the games, the teams
+       and the tournaments where players fight for trophies in front of millions of fans.</p>
+    <a href="#games" class="btn">Explore games</a>
+    <a href="#agent" class="btn outline">Ask the AI Agent</a>
+  </div>
+
+  <div class="hero-controls" style="display: none">
+    <span class="clip-info" id="clipInfo"></span>
+    <div>
+      <a class="watch-full" id="watchFull" href="#" target="_blank">Watch full video &#8599;</a>
+      <span class="dots" id="dots"></span>
+      <button class="icon-btn" id="pauseBtn" title="Pause">&#10074;&#10074;</button>
+    </div>
+  </div>
+</div>
+
+<main>
+
+<!-- ABOUT -->
+<section id="intro" class="reveal">
+  <span class="label">About</span>
+  <h2>What is Esports?</h2>
+  <p class="lead">Welcome! This website introduces esports games, teams, and international tournaments.</p>
+  <p><b>Esports</b> (electronic sports) is the industry of professional competitive video gaming.
+     Players and teams compete in leagues and tournaments, matches are streamed online on Twitch and YouTube,
+     and the biggest finals are played in arenas in front of thousands of fans.
+     Professional teams have coaches, analysts and sponsors, just like football clubs.</p>
+
+  <div class="facts">
+    <div class="fact"><span class="num" data-to="2011">0</span>first The International and LoL World Championship</div>
+    <div class="fact"><span class="num" data-to="40" data-before="$" data-after="M+">0</span>record prize pool (The International 2021)</div>
+    <div class="fact"><span class="num" data-to="5" data-after=" vs 5">0</span>team format in all four games on this site</div>
+    <div class="fact"><span class="num" data-to="4">0</span>games and tournaments described here</div>
+  </div>
+</section>
+
+<section id="how" class="reveal">
+  <span class="label">Format</span>
+  <h2>How a Tournament Works</h2>
+  <p class="lead">Most big esports events follow the same path.</p>
+  <div class="steps">
+    <div class="step"><b>01</b><h3>Qualifiers</h3><p>Teams from different regions play online to get a place in the event.</p></div>
+    <div class="step"><b>02</b><h3>Group stage</h3><p>Teams are split into groups and the best of them go further.</p></div>
+    <div class="step"><b>03</b><h3>Playoffs</h3><p>Knockout matches, usually best of 3. One loss can mean going home.</p></div>
+    <div class="step"><b>04</b><h3>Grand Final</h3><p>Two best teams play on the main stage for the trophy.</p></div>
+  </div>
+</section>
+
+<!-- GAMES -->
+<section id="games" class="reveal">
+  <span class="label">Disciplines</span>
+  <h2>Esports Games</h2>
+  <p class="lead">Choose a genre and click a game to read more about it.</p>
+
+  <div class="filters">
+    <button class="on" onclick="filterGames('all', this)">All</button>
+    <button onclick="filterGames('moba', this)">MOBA</button>
+    <button onclick="filterGames('shooter', this)">Shooters</button>
+  </div>
+
+  <div class="cards">
+    <div class="card" data-genre="moba" onclick="openGame('dota')">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/The_International_2018_%2830302303908%29.jpg/1280px-The_International_2018_%2830302303908%29.jpg" alt="The International 2018">
+      <div class="card-body">
+        <span class="tag">MOBA · Valve</span>
+        <h3>Dota 2</h3>
+        <p>Two teams of five heroes fight to destroy the enemy's Ancient.</p>
+        <span class="more">Read more &rarr;</span>
+      </div>
+    </div>
+    <div class="card" data-genre="shooter" onclick="openGame('cs')">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/IEM_Katowice_Major_2019.jpg/1280px-IEM_Katowice_Major_2019.jpg" alt="IEM Katowice Major 2019">
+      <div class="card-body">
+        <span class="tag">Tactical shooter · Valve</span>
+        <h3>CS2</h3>
+        <p>Terrorists and counter-terrorists play rounds with a bomb.</p>
+        <span class="more">Read more &rarr;</span>
+      </div>
+    </div>
+    <div class="card" data-genre="shooter" onclick="openGame('valorant')">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/Valorant_Champions_Los_Angeles_2023.jpg/1280px-Valorant_Champions_Los_Angeles_2023.jpg" alt="VALORANT Champions 2023">
+      <div class="card-body">
+        <span class="tag">Tactical shooter · Riot Games</span>
+        <h3>Valorant</h3>
+        <p>A tactical shooter where every agent has special abilities.</p>
+        <span class="more">Read more &rarr;</span>
+      </div>
+    </div>
+    <div class="card" data-genre="moba" onclick="openGame('lol')">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/LOL2016WorldsFinalsArena.jpg/1280px-LOL2016WorldsFinalsArena.jpg" alt="Worlds 2016 final arena">
+      <div class="card-body">
+        <span class="tag">MOBA · Riot Games</span>
+        <h3>League of Legends</h3>
+        <p>One of the most popular and most watched games in the world.</p>
+        <span class="more">Read more &rarr;</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- modal window for games -->
+<div class="modal" id="gameModal" onclick="closeGame(event)">
+  <div class="modal-box">
+    <button class="close" onclick="closeGame()">&times;</button>
+    <img id="mImg" src="" alt="">
+    <div class="modal-content">
+      <span class="tag" id="mTag"></span>
+      <h3 id="mTitle"></h3>
+      <p id="mText"></p>
+      <table id="mTable"></table>
+    </div>
+  </div>
+</div>
+
+<!-- VIDEOS -->
+<section id="videos" class="reveal">
+  <span class="label">Watch</span>
+  <h2>Videos</h2>
+  <p class="lead">Real moments from the biggest tournaments: Majors, The International, Worlds and VALORANT Champions.</p>
+  <div class="videos">
+    <div class="video">
+      <a class="thumb" href="https://www.youtube.com/watch?v=t11wZSOco-s" target="_blank">
+        <img src="https://img.youtube.com/vi/t11wZSOco-s/hqdefault.jpg" alt="NAVI vs FaZe - Grand Final">
+        <span class="play">&#9654;</span>
+      </a>
+      <div class="video-text">
+        <span class="tag">CS2 · PGL Major Copenhagen 2024</span>
+        <h3>NAVI vs FaZe - Grand Final</h3>
+        <p>Highlights of the Major final where NAVI became champions.</p>
+        <a class="link" href="https://www.youtube.com/watch?v=t11wZSOco-s" target="_blank">Watch on YouTube · PGL</a>
+      </div>
+    </div>
+    <div class="video">
+      <a class="thumb" href="https://www.youtube.com/watch?v=NFEwN1N3vvA" target="_blank">
+        <img src="https://img.youtube.com/vi/NFEwN1N3vvA/hqdefault.jpg" alt="True Sight: TI10 Finals">
+        <span class="play">&#9654;</span>
+      </a>
+      <div class="video-text">
+        <span class="tag">Dota 2 · The International 2021</span>
+        <h3>True Sight: TI10 Finals</h3>
+        <p>Official documentary about Team Spirit's way to the Aegis.</p>
+        <a class="link" href="https://www.youtube.com/watch?v=NFEwN1N3vvA" target="_blank">Watch on YouTube · Valve (dota2)</a>
+      </div>
+    </div>
+    <div class="video">
+      <a class="thumb" href="https://www.youtube.com/watch?v=g3NcF5Uv-w4" target="_blank">
+        <img src="https://img.youtube.com/vi/g3NcF5Uv-w4/hqdefault.jpg" alt="T1 vs Weibo Gaming - The Finals">
+        <span class="play">&#9654;</span>
+      </a>
+      <div class="video-text">
+        <span class="tag">LoL · Worlds 2023</span>
+        <h3>T1 vs Weibo Gaming - The Finals</h3>
+        <p>Highlights of the Worlds 2023 final, won by T1.</p>
+        <a class="link" href="https://www.youtube.com/watch?v=g3NcF5Uv-w4" target="_blank">Watch on YouTube · LoL Esports</a>
+      </div>
+    </div>
+    <div class="video">
+      <a class="thumb" href="https://www.youtube.com/watch?v=yk_G-AVNIik" target="_blank">
+        <img src="https://img.youtube.com/vi/yk_G-AVNIik/hqdefault.jpg" alt="NRG vs Fnatic - Grand Final">
+        <span class="play">&#9654;</span>
+      </a>
+      <div class="video-text">
+        <span class="tag">Valorant · Champions Paris 2025</span>
+        <h3>NRG vs Fnatic - Grand Final</h3>
+        <p>Match highlights of the VALORANT Champions 2025 final.</p>
+        <a class="link" href="https://www.youtube.com/watch?v=yk_G-AVNIik" target="_blank">Watch on YouTube · VALORANT Champions Tour</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAMS -->
+<section id="teams" class="reveal">
+  <span class="label">Organizations</span>
+  <h2>Popular Teams</h2>
+  <p class="lead">Organizations that have teams in several games at once.</p>
+  <div class="teams">
+    <div class="team">
+      <h3>Team Spirit</h3>
+      <p class="team-meta">2015 · Eastern Europe</p>
+      <p class="team-games">Dota 2 · CS2</p>
+      <ul>
+        <li>The International 2021 champion</li>
+        <li>The International 2023 champion</li>
+      </ul>
+    </div>
+    <div class="team">
+      <h3>Natus Vincere</h3>
+      <p class="team-meta">2009 · Ukraine</p>
+      <p class="team-games">CS2 · Dota 2</p>
+      <ul>
+        <li>Winner of the first The International (2011)</li>
+        <li>CS Major champion 2021 and 2024</li>
+      </ul>
+    </div>
+    <div class="team">
+      <h3>G2 Esports</h3>
+      <p class="team-meta">2014 · Europe</p>
+      <p class="team-games">LoL · CS2 · Valorant</p>
+      <ul>
+        <li>Many European LoL league titles (LEC)</li>
+        <li>IEM Katowice 2023 champion in CS</li>
+      </ul>
+    </div>
+    <div class="team">
+      <h3>Fnatic</h3>
+      <p class="team-meta">2004 · United Kingdom</p>
+      <p class="team-games">LoL · Valorant</p>
+      <ul>
+        <li>First LoL World Championship (2011)</li>
+        <li>One of the oldest esports organizations</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- TOURNAMENTS -->
+<section id="tournaments" class="reveal">
+  <span class="label">Events</span>
+  <h2>Annual Tournaments</h2>
+  <p class="lead">Choose a tournament.</p>
+
+  <div class="tabs">
+    <button class="on" onclick="showTournament(0, this)">The International</button>
+    <button onclick="showTournament(1, this)">CS Majors &amp; BLAST</button>
+    <button onclick="showTournament(2, this)">VALORANT Champions</button>
+    <button onclick="showTournament(3, this)">LoL Worlds</button>
+  </div>
+
+  <div class="t-panel on">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/The_International_2018_%2830302303908%29.jpg/1280px-The_International_2018_%2830302303908%29.jpg" alt="The International 2018">
+    <div>
+      <h3>The International</h3>
+      <div class="t-info">
+        <p><span>Game</span>Dota 2</p>
+        <p><span>Since</span>2011</p>
+        <p><span>Trophy</span>Aegis of Champions</p>
+      </div>
+      <p>The world championship of Dota 2. It is famous for the biggest prize pools in esports
+         history: in 2021 it was more than $40 million. The winners get the Aegis of Champions.</p>
+    </div>
+  </div>
+
+  <div class="t-panel">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Spodek_for_IEM_Katowice_2018.jpg/1280px-Spodek_for_IEM_Katowice_2018.jpg" alt="Spodek arena in Katowice">
+    <div>
+      <h3>CS Majors &amp; BLAST Premier</h3>
+      <div class="t-info">
+        <p><span>Game</span>CS2</p>
+        <p><span>Majors since</span>2013</p>
+        <p><span>When</span>All year</p>
+      </div>
+      <p>The Majors are the most important Counter-Strike tournaments, and BLAST Premier is a
+         series of top-level events during the year. The Spodek arena in Katowice (Poland)
+         is one of the most famous places for CS.</p>
+    </div>
+  </div>
+
+  <div class="t-panel">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Riot_Games_Arena_VCT_Americas_February_2024.jpg/1280px-Riot_Games_Arena_VCT_Americas_February_2024.jpg" alt="VCT Americas at Riot Games Arena">
+    <div>
+      <h3>VALORANT Champions</h3>
+      <div class="t-info">
+        <p><span>Game</span>Valorant</p>
+        <p><span>Since</span>2021</p>
+        <p><span>When</span>End of season</p>
+      </div>
+      <p>The final event of the Valorant Champions Tour (VCT). During the year teams play in
+         regional leagues, and only the best of them go to Champions.</p>
+    </div>
+  </div>
+
+  <div class="t-panel">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/LOL2016WorldsFinalsArena.jpg/1280px-LOL2016WorldsFinalsArena.jpg" alt="Worlds 2016 final">
+    <div>
+      <h3>League of Legends World Championship</h3>
+      <div class="t-info">
+        <p><span>Game</span>LoL</p>
+        <p><span>Since</span>2011</p>
+        <p><span>Trophy</span>Summoner's Cup</p>
+      </div>
+      <p>Called "Worlds". One of the most watched esports events. The champions lift the
+         Summoner's Cup after a big final with an opening show.</p>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz" class="reveal">
+  <span class="label">Test yourself</span>
+  <h2>Esports Quiz</h2>
+  <p class="lead">How well do you know esports? All answers can be found on this website.</p>
+  <div id="quizBox">
+    <div class="progress"><div id="progressBar"></div></div>
+    <span id="quizCount"></span>
+    <p id="quizQuestion"></p>
+    <div id="quizAnswers"></div>
+    <button id="quizNext" onclick="nextQuestion()">Next</button>
+  </div>
+</section>
+
+<!-- AI AGENT -->
+<section id="agent" class="reveal">
+  <span class="label">Assistant</span>
+  <h2>AI Agent</h2>
+  <p class="lead">The agent can tell you about games, teams and tournaments, and help you move around the site.
+     It understands English and Russian, small typos and short follow-up questions.
+     Try: <i>"tell me about valorant"</i> and then <i>"who made it?"</i>, <i>"compare dota and lol"</i>, <i>"покажи видео"</i>.</p>
+  <div id="agent-box">
+    <div id="chatLog">
+      <p class="agent-msg">Agent: Hi! Ask a question and I'll help!</p>
+    </div>
+    <div class="quick" id="quick">
+      <button onclick="ask('What games are there?')">What games are there?</button>
+      <button onclick="ask('Tell me about teams')">Tell me about teams</button>
+      <button onclick="ask('Fun fact')">Fun fact</button>
+      <button onclick="ask('What can you do?')">What can you do?</button>
+    </div>
+    <input id="userInput" type="text" placeholder="Enter your question">
+    <button onclick="chat()">Send</button>
+    <div id="response"></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="reveal">
+  <span class="label">Feedback</span>
+  <h2>Contact</h2>
+  <p class="lead">Leave your opinion about the site or suggest a game we should add.</p>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <h3>Write to us</h3>
+      <p>Did you find a mistake, or do you want to see another game on the website?
+         Send us a message and we will read it.</p>
+      <ul>
+        <li><span>Topics</span>feedback, new games, mistakes</li>
+        <li><span>Answer</span>within 2-3 days</li>
+        <li><span>Language</span>English or Russian</li>
+      </ul>
+    </div>
+    <form onsubmit="sendFeedback(); return false;">
+      <div class="row">
+        <input id="name" type="text" placeholder="Your name">
+        <input id="email" type="text" placeholder="Your email">
+      </div>
+      <select id="topic">
+        <option>Feedback about the website</option>
+        <option>Suggest a game or team</option>
+        <option>Report a mistake</option>
+      </select>
+      <textarea id="message" placeholder="Your message"></textarea>
+      <button type="submit">Send feedback</button>
+      <p id="feedbackText"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<button id="toTop" onclick="window.scrollTo(0, 0)" title="Back to top">&#8593;</button>
+
+<footer>
+  <p>The World of Esports · Laboratory work No. 14 · 2026</p>
+  <p class="credits">Main screen videos: official YouTube channels of NAVI, LoL Esports, VALORANT Champions Tour and Team Spirit.
+     Photos from Wikimedia Commons: "The International 2018" (CC BY 2.0),
+     "IEM Katowice Major 2019" by Esports Kingdom (CC BY 2.0), "Spodek for IEM Katowice 2018" by Portal PcModpl (CC BY 3.0),
+     "Valorant Champions Los Angeles 2023" and "Riot Games Arena VCT Americas 2024" by DJTechYT (CC BY-SA 4.0),
+     "LOL2016WorldsFinalsArena" by Patar knight (CC BY-SA 4.0). Videos: official YouTube channels of PGL, Dota 2, LoL Esports and VALORANT Champions Tour.</p>
+</footer>
+
+<script src="main.js"></script>
+<script src="agent.js"></script>
+</body>
+</html>
