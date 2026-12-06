@@ -44,6 +44,7 @@ function showPhoto() {
 // the YouTube library calls this function when it is loaded
 function onYouTubeIframeAPIReady() {
   ytPlayer = new YT.Player("ytBg", {
+    host: "https://www.youtube-nocookie.com",
     playerVars: { autoplay: 1, mute: 1, controls: 0, playsinline: 1, rel: 0, disablekb: 1, iv_load_policy: 3, fs: 0 },
     events: {
       onReady: function () {
@@ -52,7 +53,6 @@ function onYouTubeIframeAPIReady() {
       },
       onStateChange: function (e) {
         if (e.data == YT.PlayerState.PLAYING) {
-          document.getElementById("ytBg").classList.add("on");
           document.querySelector(".hero-controls").style.display = "flex";
         }
         // go to the next clip only when this clip really reached its end
@@ -64,6 +64,15 @@ function onYouTubeIframeAPIReady() {
     }
   });
 }
+
+// the video fades in only while the chosen moment is playing,
+// the rest of the time the photo of the arena is shown
+setInterval(function () {
+  if (!ytPlayer || !ytPlayer.getPlayerState) return;
+  const time = ytPlayer.getCurrentTime();
+  const showVideo = time >= clips[currentClip].start - 1 && time <= clips[currentClip].end + 1;
+  document.getElementById("ytBg").classList.toggle("on", showVideo);
+}, 300);
 
 if (location.protocol == "file:") {
   showPhoto();
